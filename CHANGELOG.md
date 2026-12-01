@@ -2,6 +2,26 @@
 
 Todas las fechas se expresan en formato `YYYY-MM-DD`.
 
+## 2026-12-01
+
+### Cambiado
+
+- La documentación de instalación, inicio rápido, arquitectura, entregables e
+  índice se ha alineado con la aplicación web y la gestión de playlists.
+- Se documentó la configuración de OAuth web, la playlist activa por sesión y
+  la creación o importación de playlists desde la interfaz.
+
+## 2026-08-29
+
+### Añadido
+
+- Primera interfaz web local con FastAPI para buscar artistas, elegir setlists
+  paginados, revisar canciones y sincronizarlas con Spotify.
+- Inicio y retorno de OAuth de Spotify desde la interfaz web.
+- Servicio de sincronización reutilizable por la CLI y la web.
+- Gestión de playlists en la web: selección de destino, creación de playlists
+  privadas o públicas e importación por URL, URI o ID de Spotify.
+
 ## 2026-07-20
 
 ### Añadido

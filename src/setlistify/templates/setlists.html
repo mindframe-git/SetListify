@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Setlists · SetListify{% endblock %}
+{% block content %}
+<a class="back" href="/artists?query={{ urlencode(artist_name) }}">← Artistas</a>
+<h1>Setlists de {{ artist_name }}</h1>
+{% if setlists %}
+<div class="table-wrap"><table>
+  <thead><tr><th>Fecha</th><th>Venue</th><th>Ciudad</th><th>Canciones</th><th>Gira</th><th></th></tr></thead>
+  <tbody>{% for setlist in setlists %}
+    <tr><td>{{ setlist.eventDate }}</td><td>{{ setlist.venue.name }}</td><td>{{ setlist.venue.city.name }}</td><td>{{ setlist_song_count(setlist) }}</td><td>{{ setlist.tour.name if setlist.tour else '—' }}</td><td><a class="button small" href="/setlists/{{ setlist.id }}">Elegir</a></td></tr>
+  {% endfor %}</tbody>
+</table></div>
+{% include "pagination.html" %}
+{% else %}<p>No hay setlists disponibles para este artista.</p>{% endif %}
+{% endblock %}

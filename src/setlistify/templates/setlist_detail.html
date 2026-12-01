@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<a class="back" href="javascript:history.back()">← Volver</a>
+<p class="eyebrow">{{ setlist.event_date }} · {{ setlist.venue_city }}</p>
+<h1>{{ setlist.artist_name }}</h1>
+<h2>{{ setlist.venue_name }}</h2>
+<p>{{ setlist.song_count }} canciones encontradas en setlist.fm.</p>
+<ol class="songs">{% for song in setlist.songs %}<li>{{ song.name }}</li>{% endfor %}</ol>
+{% if active_playlist %}
+  <p class="active-playlist">Se añadirán a: <strong>{{ active_playlist.name }}</strong> · <a href="/playlists">Cambiar</a></p>
+  <form action="/setlists/{{ setlist.setlist_id }}/sync" method="post"><button>Añadir a Spotify</button></form>
+{% else %}
+  <p class="notice">Selecciona una playlist para poder sincronizar.</p><a class="button" href="/playlists">Gestionar playlists</a>
+{% endif %}
+{% endblock %}

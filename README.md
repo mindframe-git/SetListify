@@ -48,6 +48,37 @@ python -m src.setlistify.cli config
 
 ## Uso
 
+### Interfaz web local
+
+La interfaz web local está disponible en `http://127.0.0.1:8888`:
+
+```powershell
+setlistify-web
+```
+
+Antes de usar **Conectar Spotify**, configura en `.env`:
+
+```dotenv
+SPOTIFY_REDIRECT_URI=http://127.0.0.1:8888/auth/callback
+WEB_SESSION_SECRET=un_valor_largo_aleatorio
+```
+
+Añade esa misma Redirect URI en el panel de tu aplicación de Spotify. La web
+es una primera versión para uso local de una sola cuenta; no la expongas a
+Internet con el secreto de sesión predeterminado.
+
+### Gestionar playlists desde la web
+
+Abre **Gestionar playlists** en la cabecera para elegir el destino de las
+sincronizaciones. Puedes:
+
+- seleccionar una playlist propia o colaborativa;
+- crear una playlist nueva —privada por defecto— con nombre y descripción;
+- pegar una URL, URI o ID de Spotify para seleccionar una playlist existente.
+
+La elección se conserva en la sesión del navegador. `SPOTIFY_PLAYLIST_ID`
+sigue funcionando como playlist inicial y la CLI continúa usándola.
+
 Autentica Spotify una vez:
 
 ```powershell

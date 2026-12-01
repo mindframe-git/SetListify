@@ -1,7 +1,8 @@
 # Estado actual del proyecto
 
-Setlistify es una CLI de Python que transforma un setlist elegido de
-setlist.fm en pistas de una playlist de Spotify.
+Setlistify es una aplicación web local de Python —con CLI heredada— que
+transforma un setlist elegido de setlist.fm en pistas de una playlist de
+Spotify.
 
 ## Funcionalidad disponible
 
@@ -15,6 +16,8 @@ setlist.fm en pistas de una playlist de Spotify.
 - Prevención de duplicados y tolerancia a elementos de playlist eliminados o
   no disponibles.
 - Estadísticas de playlist e historial de artistas.
+- Interfaz web local para buscar, seleccionar y sincronizar setlists.
+- Gestión web de playlists: seleccionar, crear e importar por URL/URI/ID.
 
 ## Comandos
 
@@ -24,17 +27,18 @@ setlist.fm en pistas de una playlist de Spotify.
 | `config` | Implementado |
 | `add "Artista"` | Implementado, con selección de artista y setlist |
 | `stats` | Implementado |
+| `setlistify-web` | Implementado para uso local |
 
 ## Verificación
 
 Hay pruebas unitarias e integración bajo `tests/`, incluidas pruebas para la
-selección paginada y para entradas de playlist no disponibles. Instala las
-dependencias de desarrollo con `python -m uv sync --extra dev` y ejecuta
-`python -m pytest -q` para verificarlas.
+selección paginada, gestión de playlists y entradas de playlist no disponibles.
+La versión actual se verificó con 49 pruebas correctas. Para volver a
+ejecutarlas: `python -m uv sync --extra dev` y `python -m pytest -q`.
 
 ## Límites conocidos
 
 - El conteo del menú puede no estar disponible en algunos resúmenes de
   setlist.fm; se representa como `-`.
-- La selección de artista y venue es interactiva; está diseñada para usarse
-  desde una terminal.
+- La CLI conserva la selección interactiva por terminal, mientras que la web
+  ofrece el mismo flujo mediante páginas y formularios.

@@ -8,12 +8,16 @@
 - [PROJECT_SUMMARY.md](PROJECT_SUMMARY.md): estado funcional actual.
 - [DELIVERABLES.md](DELIVERABLES.md): funcionalidades entregadas y verificación.
 
+La interfaz web local se inicia con `setlistify-web` y queda disponible en
+`http://127.0.0.1:8888`.
+
 Para empezar:
 
 ```powershell
 python -m uv sync --extra dev
 Copy-Item .env.example .env
-python -m src.setlistify.cli config
-python -m src.setlistify.cli auth
-python -m src.setlistify.cli add "Nombre del artista"
+setlistify-web
 ```
+
+Después abre `http://127.0.0.1:8888`, conecta Spotify y elige una playlist
+desde **Gestionar playlists**.

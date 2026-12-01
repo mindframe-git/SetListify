@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="message {% if error %}error{% else %}success{% endif %}">
+  <h1>{% if error %}Algo ha fallado{% else %}Listo{% endif %}</h1>
+  <p>{{ error or success }}</p>
+  <a class="button" href="/">Volver al inicio</a>
+</section>
+{% endblock %}

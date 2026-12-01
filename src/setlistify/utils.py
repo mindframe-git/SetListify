@@ -5,6 +5,7 @@ Common helper functions used across modules.
 
 from typing import Optional
 import re
+from urllib.parse import urlparse
 
 
 def normalize_song_name(name: str) -> str:
@@ -95,3 +96,17 @@ def parse_uri_id(uri: str) -> Optional[str]:
         return None
     parts = uri.split(':')
     return parts[-1] if parts else None
+
+
+def parse_playlist_id(value: str) -> Optional[str]:
+    """Extract a Spotify playlist ID from an ID, URI, or open.spotify.com URL."""
+    value = value.strip()
+    if value.startswith("spotify:playlist:"):
+        value = value.rsplit(":", 1)[-1]
+    elif value.startswith(("https://", "http://")):
+        parts = [part for part in urlparse(value).path.split("/") if part]
+        if len(parts) != 2 or parts[0] != "playlist":
+            return None
+        value = parts[1]
+
+    return value if re.fullmatch(r"[A-Za-z0-9]{22}", value) else None

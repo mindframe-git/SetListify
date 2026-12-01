@@ -34,8 +34,24 @@ búsqueda paginada de artistas ----> selección de artista
                        caché / búsqueda de cada pista en Spotify
                                               |
                                               v
-                      comprobación de duplicados y alta en playlist
+  comprobación de duplicados y alta en playlist
 ```
+
+## Interfaz web local
+
+`web.py` ofrece la primera interfaz FastAPI en `127.0.0.1:8888`. Reutiliza
+`SetlistFmClient` para las selecciones paginadas y `SyncService` para el flujo
+de caché, búsqueda y alta en Spotify. La CLI también usa `SyncService`, por lo
+que ambos puntos de entrada mantienen el mismo comportamiento de sincronización.
+
+Spotify OAuth se inicia en `/auth/spotify` y vuelve a `/auth/callback` (también
+se admite el callback heredado `/callback`). El estado OAuth se guarda en una
+sesión firmada y requiere `WEB_SESSION_SECRET` para autorizar desde la web.
+
+La playlist de destino activa también se guarda en esa sesión. La pantalla de
+gestión obtiene las playlists propias o seguidas de Spotify, permite crear una
+nueva y valida los permisos antes de seleccionar una importada por URL, URI o
+ID. Solo se habilitan como destino las playlists propias o colaborativas.
 
 Las páginas se solicitan a setlist.fm solo cuando el usuario navega a ellas.
 La selección de venue incluye el número de canciones disponible en el resumen

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<p class="eyebrow">SINCRONIZACIÓN COMPLETADA</p><h1>{{ setlist.artist_name }}</h1>
+<div class="metrics"><div><strong>{{ result.added }}</strong><span>Añadidas</span></div><div><strong>{{ result.skipped }}</strong><span>Ya presentes</span></div><div><strong>{{ result.not_found }}</strong><span>No encontradas</span></div></div>
+<p>Éxito: {{ '%.1f'|format(result.success_rate) }}% · {{ result.total_songs }} canciones del setlist.</p>
+<a class="button" href="/">Buscar otro artista</a>
+{% endblock %}

@@ -6,6 +6,7 @@ from src.setlistify.utils import (
     normalize_artist_name,
     is_live_album,
     is_tribute_or_cover,
+    parse_playlist_id,
     parse_uri_id,
 )
 
@@ -71,3 +72,13 @@ class TestURIParsing:
         """Test parsing invalid URI."""
         result = parse_uri_id("not-a-uri")
         assert result is None
+
+    def test_parse_playlist_id_from_all_supported_references(self):
+        playlist_id = "37i9dQZF1DXcBWIGoYBM5M"
+
+        assert parse_playlist_id(playlist_id) == playlist_id
+        assert parse_playlist_id(f"spotify:playlist:{playlist_id}") == playlist_id
+        assert parse_playlist_id(
+            f"https://open.spotify.com/playlist/{playlist_id}?si=test"
+        ) == playlist_id
+        assert parse_playlist_id("not-a-playlist") is None

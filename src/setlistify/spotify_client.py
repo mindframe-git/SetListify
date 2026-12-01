@@ -5,6 +5,7 @@ Handles OAuth authentication, token management, and API operations.
 
 import json
 import webbrowser
+from math import ceil
 from pathlib import Path
 from typing import Optional, Any
 import logging
@@ -57,7 +58,7 @@ class SpotifyClient:
 
         Config.ensure_directories()
 
-        auth_manager = SpotifyOAuth(
+        self.auth_manager = SpotifyOAuth(
             client_id=Config.SPOTIFY_CLIENT_ID,
             client_secret=Config.SPOTIFY_CLIENT_SECRET,
             redirect_uri=Config.SPOTIFY_REDIRECT_URI,
@@ -66,8 +67,16 @@ class SpotifyClient:
             show_dialog=False,
         )
 
-        self.sp = spotipy.Spotify(auth_manager=auth_manager)
+        self.sp = spotipy.Spotify(auth_manager=self.auth_manager)
         logger.info("✓ Spotify authentication successful")
+
+    def get_authorization_url(self, state: str) -> str:
+        """Return Spotify's authorization URL for the supplied OAuth state."""
+        return self.auth_manager.get_authorize_url(state=state)
+
+    def complete_authorization(self, code: str) -> None:
+        """Exchange an OAuth callback code and store the resulting token."""
+        self.auth_manager.get_access_token(code, check_cache=False)
 
     @staticmethod
     def _raise_if_rate_limited(error: SpotifyException) -> None:
@@ -77,7 +86,10 @@ class SpotifyClient:
 
         headers = getattr(error, "headers", None) or {}
         retry_after = headers.get("Retry-After") or headers.get("retry-after")
-        raise SpotifyRateLimitError(retry_after) from error
+        rate_limit_error = SpotifyRateLimitError(retry_after)
+        if isinstance(error, BaseException):
+            raise rate_limit_error from error
+        raise rate_limit_error
 
     def get_current_user(self) -> dict[str, Any]:
         """Get current user information.
@@ -268,6 +280,40 @@ class SpotifyClient:
             return playlist
         except Exception as e:
             logger.error(f"Error fetching playlist {playlist_id}: {e}")
+            raise
+
+    def get_current_user_playlists(
+        self, page: int = 1, limit: int = 50
+    ) -> tuple[list[dict[str, Any]], int]:
+        """Return one paginated page of playlists owned or followed by the user."""
+        if not self.sp:
+            raise RuntimeError("Not authenticated with Spotify")
+
+        try:
+            result = self.sp.current_user_playlists(
+                limit=limit, offset=(max(page, 1) - 1) * limit
+            )
+        except SpotifyException as error:
+            self._raise_if_rate_limited(error)
+            raise
+
+        total = result.get("total", 0)
+        return result.get("items", []), max(1, ceil(total / limit))
+
+    def create_playlist(
+        self, name: str, description: str = "", public: bool = False
+    ) -> dict[str, Any]:
+        """Create a playlist for the current user."""
+        if not self.sp:
+            raise RuntimeError("Not authenticated with Spotify")
+
+        user = self.get_current_user()
+        try:
+            return self.sp.user_playlist_create(
+                user["id"], name, public=public, description=description
+            )
+        except SpotifyException as error:
+            self._raise_if_rate_limited(error)
             raise
 
     def get_playlist_tracks(self, playlist_id: str) -> list[dict[str, Any]]:

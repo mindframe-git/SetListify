@@ -21,10 +21,21 @@
 - [x] Añadido de pistas por lotes y prevención de duplicados.
 - [x] Manejo seguro de elementos de playlist eliminados o no disponibles.
 
+## Interfaz web y gestión de playlists
+
+- [x] Aplicación FastAPI local, iniciada mediante `setlistify-web`.
+- [x] OAuth de Spotify con callback web y sesión firmada.
+- [x] Búsqueda y selección web de artista y setlist paginados.
+- [x] Vista previa de canciones y sincronización desde la web.
+- [x] Selección de una playlist activa por sesión.
+- [x] Creación de playlists privadas o públicas desde la web.
+- [x] Importación de playlists existentes por URL, URI o ID.
+- [x] Validación de permisos: solo playlists propias o colaborativas son
+  destinos de sincronización.
+
 ## Calidad
 
-- [x] Pruebas para caché, modelos, utilidades, selección paginada y cliente de
-  Spotify.
+- [x] Pruebas para caché, modelos, utilidades, selección paginada, gestión de
+  playlists y cliente de Spotify.
 - [x] Documentación de instalación, uso y arquitectura actualizada.
-- [ ] Ejecutar la suite localmente requiere instalar las dependencias de
-  desarrollo (`python -m uv sync --extra dev`).
+- [x] Suite verificada: 49 pruebas correctas.

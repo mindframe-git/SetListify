@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SetListify{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='styles.css') }}">
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">SetListify</a>
+    <nav>
+      <a href="/playlists">{% if active_playlist %}{{ active_playlist.name }}{% else %}Elegir playlist{% endif %}</a>
+      <a href="/auth/spotify">Conectar Spotify</a>
+    </nav>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer>Setlist.fm + Spotify · aplicación local</footer>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Playlists · SetListify{% endblock %}
+{% block content %}
+<a class="back" href="/">← Volver a la búsqueda</a>
+<h1>Gestiona tus playlists</h1>
+<p>Elige dónde se añadirán los próximos setlists o crea una playlist nueva.</p>
+{% if error %}<p class="alert error">{{ error }}</p>{% endif %}
+
+<div class="management-grid">
+  <section class="panel"><h2>Nueva playlist</h2><form action="/playlists/create" method="post">
+    <label for="name">Nombre</label><input id="name" name="name" required maxlength="100" placeholder="Setlists de verano">
+    <label for="description">Descripción</label><input id="description" name="description" maxlength="300" placeholder="Opcional">
+    <label class="checkbox"><input type="checkbox" name="public"> Pública</label>
+    <button>Crear y seleccionar</button>
+  </form></section>
+  <section class="panel"><h2>Añadir existente</h2><form action="/playlists/import" method="post">
+    <label for="playlist_reference">URL, URI o ID</label><input id="playlist_reference" name="playlist_reference" required placeholder="https://open.spotify.com/playlist/...">
+    <button>Validar y seleccionar</button>
+  </form></section>
+</div>
+
+<h2>Tus playlists</h2>
+{% if playlists %}<div class="playlist-grid">{% for playlist in playlists %}
+  <article class="playlist-card {% if active_playlist and playlist.id == active_playlist.id %}selected{% endif %}">
+    {% if playlist.images %}<img src="{{ playlist.images[0].url }}" alt="Portada de {{ playlist.name }}">{% else %}<div class="cover-placeholder">♫</div>{% endif %}
+    <div><strong>{{ playlist.name }}</strong><span>{{ playlist.owner.display_name or playlist.owner.id }} · {{ playlist.track_total }} canciones</span>
+    {% if playlist.can_modify %}<form action="/playlists/select" method="post"><input type="hidden" name="playlist_id" value="{{ playlist.id }}"><button class="small">{% if active_playlist and playlist.id == active_playlist.id %}Seleccionada{% else %}Usar esta playlist{% endif %}</button></form>{% else %}<span class="muted">Sin permisos de edición</span>{% endif %}</div>
+  </article>
+{% endfor %}</div>{% include "pagination.html" %}{% else %}<p>No se han encontrado playlists. Crea la primera arriba.</p>{% endif %}
+{% endblock %}

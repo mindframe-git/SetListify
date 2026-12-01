@@ -1,0 +1,7 @@
+{% if total_pages > 1 %}
+<nav class="pagination" aria-label="Paginación">
+  {% if page > 1 %}<a href="{% if pagination_url %}{{ pagination_url }}?page={{ page - 1 }}{% else %}?{{ 'query=' + urlencode(query) + '&' if query else 'artist_name=' + urlencode(artist_name) + '&' }}page={{ page - 1 }}{% endif %}">← Anterior</a>{% endif %}
+  <span>Página {{ page }} de {{ total_pages }}</span>
+  {% if page < total_pages %}<a href="{% if pagination_url %}{{ pagination_url }}?page={{ page + 1 }}{% else %}?{{ 'query=' + urlencode(query) + '&' if query else 'artist_name=' + urlencode(artist_name) + '&' }}page={{ page + 1 }}{% endif %}">Siguiente →</a>{% endif %}
+</nav>
+{% endif %}

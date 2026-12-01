@@ -19,6 +19,7 @@ from .spotify_client import SpotifyClient
 from .setlistfm_client import SetlistFmClient
 from .cache import Cache
 from .models import Song, Setlist, SyncResult, PlaylistStats
+from .sync_service import SyncService
 
 
 app = typer.Typer(help="Setlistify - Sync Spotify playlists with concert setlists")
@@ -363,56 +364,12 @@ def add(artist: str) -> None:
         with Progress() as progress:
             task = progress.add_task("[cyan]Processing...", total=setlist.song_count)
 
-            added = 0
-            skipped = 0
-            not_found = 0
-
-            for song in setlist.songs:
-                # Check cache first
-                cached = cache.get_song(song.artist, song.name)
-                if cached:
-                    song.spotify_uri = cached.spotify_uri
-                    song.album = cached.album
-                    song.popularity = cached.popularity
-                else:
-                    # Search Spotify
-                    result = spotify.search_track(song.name, song.artist)
-                    if result:
-                        # Keep the original object in ``setlist.songs``. Rebinding
-                        # ``song`` here would leave that list without Spotify URIs.
-                        song.spotify_uri = result.spotify_uri
-                        song.album = result.album
-                        song.popularity = result.popularity
-                        cache.cache_song(song)
-                    else:
-                        not_found += 1
-
-                progress.update(task, advance=1)
-
-            # Add to playlist
             console.print("[cyan]Adding tracks to playlist...[/cyan]")
-            added_count, skipped_count, unresolved_songs = spotify.add_tracks_to_playlist(
-                Config.SPOTIFY_PLAYLIST_ID,
-                setlist.songs,
-                skip_duplicates=True,
-            )
-
-            skipped += skipped_count
-            # This normally matches the failed searches above. Count any remaining
-            # unresolved songs as a safeguard without double-counting them.
-            not_found = max(not_found, len(unresolved_songs))
-
-            # Update cache with artist
-            cache.add_artist(artist, len(setlist.songs), setlist.setlist_id)
+            result = SyncService(
+                spotify, cache, Config.SPOTIFY_PLAYLIST_ID
+            ).sync_setlist(setlist, lambda: progress.update(task, advance=1))
 
         # Display summary
-        result = SyncResult(
-            artist=artist,
-            total_songs=setlist.song_count,
-            added=added_count,
-            skipped=skipped,
-            not_found=not_found,
-        )
         display_sync_summary(result)
 
     except SelectionCancelled:

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">CONCIERTOS → PLAYLIST</p>
+  <h1>Convierte un setlist en tu próxima playlist.</h1>
+  <p>Busca un artista, elige el concierto y añade las canciones a Spotify.</p>
+  {% if active_playlist %}
+    <p class="active-playlist">Destino actual: <strong>{{ active_playlist.name }}</strong> · <a href="/playlists">Cambiar</a></p>
+  {% else %}
+    <p class="notice">Antes de sincronizar, <a href="/playlists">elige o crea una playlist</a>.</p>
+  {% endif %}
+  <form action="/artists" method="get" class="search-form">
+    <label for="query">Artista</label>
+    <div><input id="query" name="query" required autofocus placeholder="Ej. Helloween"><button>Buscar</button></div>
+  </form>
+  {% if error %}<p class="alert error">{{ error }}</p>{% endif %}
+  {% if not web_session_secret_configured %}
+    <p class="notice">Para conectar Spotify desde la web, añade <code>WEB_SESSION_SECRET</code> a <code>.env</code>.</p>
+  {% endif %}
+</section>
+{% endblock %}

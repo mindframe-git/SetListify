@@ -29,6 +29,7 @@ class Config:
     # Application
     LOG_LEVEL: str = os.getenv("LOG_LEVEL", "INFO")
     CACHE_DB: str = os.getenv("CACHE_DB", ".cache/setlistify.db")
+    WEB_SESSION_SECRET: str = os.getenv("WEB_SESSION_SECRET", "")
 
     # Derived paths
     PROJECT_ROOT: Path = Path(__file__).parent.parent.parent

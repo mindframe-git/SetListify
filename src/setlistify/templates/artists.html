@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Artistas · SetListify{% endblock %}
+{% block content %}
+<a class="back" href="/">← Nueva búsqueda</a>
+<h1>Coincidencias para “{{ query }}”</h1>
+{% if artists %}
+  <div class="cards">
+  {% for artist in artists %}
+    <a class="card" href="/artists/{{ artist.mbid }}/setlists?artist_name={{ urlencode(artist.name) }}">
+      <strong>{{ artist.name }}</strong>
+      <span>{{ artist.disambiguation or 'Sin descripción adicional' }}</span>
+    </a>
+  {% endfor %}
+  </div>
+  {% include "pagination.html" %}
+{% else %}<p>No se han encontrado artistas.</p>{% endif %}
+{% endblock %}
